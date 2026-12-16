@@ -458,7 +458,6 @@ const panos=[
  ['coast','Stormy coast','A photo of a rugged rocky ocean coastline under a stormy sky','with a white lighthouse standing on the cliffs'],
  ['meadow','Fantasy meadow','A colorful animated fantasy illustration of a magical green meadow with rolling hills and floating islands in the sky','A giant pink blossom tree in a colorful animated fantasy illustration of a magical green meadow with rolling hills and floating islands in the sky'],
  ['headland','Green headland','A photo of a calm turquoise sea along a coastline of lush green grassy hills on a sunny day','with a tall white lighthouse standing on a green headland'],
- ['street','City street','A photo of a busy city street with cars in traffic on a sunny day','A large red city bus driving on a busy city street with cars in traffic on a sunny day'],
  ['barn','Autumn farmland','A watercolor painting of rolling autumn farmland','with a red wooden barn']];
 const showPano=n=>{const [k,name,prompt,edit]=panos[n],im=(f,alt)=>`<img src="assets/sd_${k}_${f}.jpg" alt="${name}: ${alt}" width="2048" height="512" loading="lazy">`;
  $('panogal').innerHTML=`<p class="lab"><b>Prompt</b> “${prompt}”</p>${im('base','base panorama')}<p class="lab"><b>Edit</b> “${edit}”</p><div class="duo"><figure><figcaption>MultiDiffusion</figcaption>${im('md','edited with MultiDiffusion')}${im('md_change','MultiDiffusion change map')}</figure><figure><figcaption>EditableWorlds (ours)</figcaption>${im('ours','edited with our method')}${im('ours_change','our change map')}</figure></div>`;press($('panos'),n)};
