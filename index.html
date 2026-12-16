@@ -173,17 +173,16 @@ footer{font-size:14px;color:var(--soft);text-align:center}
  <p class="kicker">Method</p>
  <h2>Resolve, append, invalidate, reuse</h2>
  <p class="lead">An edit request becomes a typed record appended to the log. The layout stage runs with the full log and without the edits, and the two outputs are composited under the feathered mask. Later stages regenerate the affected windows and reuse cached content everywhere else.</p>
- <figure class="panel" style="margin-top:18px"><img src="assets/method.png" alt="Method overview: a natural-language request is resolved by an LLM into a typed edit record appended to the edit history; the layout stage runs with and without the edits and composites them under the mask; later refinement and decoder stages regenerate the footprint and reuse cached windows; the edited world appears in Minecraft" loading="lazy" width="2742" height="1089" style="width:100%;height:auto"><figcaption>Method overview (Figure 3 of the paper). The layout is an exact copy of the unedited one wherever the mask is zero; amber windows are regenerated, blue ones come from the cache.</figcaption></figure>
+ <figure class="panel" style="margin-top:18px"><img src="assets/method.png" alt="Method overview: a natural-language request is resolved by an LLM into a typed edit record appended to the edit history; the layout stage runs with and without the edits and composites them under the mask; later refinement and decoder stages regenerate the footprint and reuse cached windows; the edited world appears in Minecraft" loading="lazy" width="2742" height="1089" style="width:100%;height:auto"><figcaption>Method overview. Amber windows are regenerated; blue ones come from the cache.</figcaption></figure>
 </div></section>
 
 <section class="band sand" id="terrain"><div class="wrap">
  <p class="kicker">Part 1 · Terrain editing</p>
- <h2>Local, exact and cheap</h2>
- <p class="lead">Tested on the pretrained Terrain Diffusion generator with raise, carve, flatten, coastline and climate edits at 30, 150 and 600 km radii on held-out sites.</p>
+ <h2>Local, exact and highly compute efficient</h2>
  <div class="stats">
   <div class="stat"><div class="n">0<small> vs 96.7%</small></div><h3>Exact locality</h3><p>Every pixel outside the edit footprint stays unchanged. Full regeneration changes a median of 96.7% of them by at least 1 m.</p></div>
   <div class="stat"><div class="n">100<small> / 100</small></div><h3>Exact replay</h3><p>A seed and an edit log reproduce the edited terrain exactly in every tested edit history.</p></div>
-  <div class="stat"><div class="n">98.6%<small> fewer</small></div><h3>Cheap updates</h3><p>A small edit regenerates 283 windows instead of 19,618, about half a minute instead of 36.</p></div>
+  <div class="stat"><div class="n">98.6%<small> fewer</small></div><h3>Highly compute-efficient updates</h3><p>A small edit regenerates 283 windows instead of 19,618, about half a minute instead of 36.</p></div>
  </div>
 
  <div class="panel">
